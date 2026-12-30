@@ -6,7 +6,7 @@ services:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"
     environment:
       - DATABASE_URL=postgresql://postgres:password@db:5432/ai_model_setup?schema=public
       - ENCRYPTION_KEY=${ENCRYPTION_KEY}
@@ -23,6 +23,6 @@ services:
       POSTGRES_DB: ai_model_setup
       TZ: Asia/Seoul
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - ./data/db:/var/lib/postgresql/data
